@@ -1,0 +1,278 @@
+:root {
+  --web-header-height: 47px;
+  background: #f3f6fa;
+  color: #262626;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+.web-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #e8edf3;
+}
+
+.ant-message {
+  /* Keep the slide-in animation below the top bar. */
+  clip-path: inset(12px 0 0);
+}
+
+.web-header-content {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+  min-width: 0;
+  padding-inline: clamp(12px, 2vw, 24px);
+}
+
+.web-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  color: #262626;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.web-brand-icon {
+  color: #1677ff;
+  font-size: 19px;
+}
+
+.web-nav {
+  flex: auto;
+  min-width: 0;
+}
+
+.web-nav .ant-menu-horizontal {
+  justify-content: flex-start;
+  border-bottom: 0;
+}
+
+.web-main {
+  display: grid;
+  gap: 16px;
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px) clamp(12px, 4vw, 32px);
+}
+
+.home-grid,
+.control-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.device-status,
+.device-selector,
+.control-form,
+.control-fields,
+.schedule-choices {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.device-status-heading,
+.task-status,
+.schedule-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.device-status-heading {
+  justify-content: space-between;
+}
+
+.home-status-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-status-list li + li {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e8edf3;
+}
+
+.device-id {
+  font-size: 12px;
+}
+
+.device-selector .ant-select,
+.schedule-date-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.cancel-task {
+  margin-top: 16px;
+}
+
+.duration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 12px);
+}
+
+.duration-tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0 10px;
+  border: 1px solid #e6edf5;
+  border-radius: 10px;
+  background: #f7f9fc;
+  color: #595959;
+  font-size: 13px;
+}
+
+.duration-tile:focus-within,
+.date-tile:focus-within {
+  border-color: #88b5fb;
+  background: #f0f6ff;
+}
+
+.clear-duration {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #e6edf5;
+  border-radius: 50%;
+  color: #595959;
+  background: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.clear-duration:hover {
+  color: #e81123;
+}
+
+.duration-tile:focus-within .clear-duration {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .clear-duration {
+    width: 17px;
+    height: 17px;
+  }
+
+  .duration-tile:hover .clear-duration {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.date-tile {
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid #e6edf5;
+  border-radius: 12px;
+  background: #f7f9fc;
+}
+
+.date-tile .schedule-date-picker.ant-picker:is(.ant-picker-focused, :focus-within) {
+  outline: none;
+}
+
+.power-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.ant-dropdown-menu .ant-dropdown-menu-item-divider.power-action-divider {
+  margin-inline: 12px;
+}
+
+.schedule-tooltip .ant-popover-container {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .schedule-date-popup .ant-picker-datetime-panel {
+    flex-direction: column;
+  }
+
+  .schedule-date-popup .ant-picker-time-panel {
+    border-inline-start: 0;
+    border-top: 1px solid #e8edf3;
+  }
+
+  .schedule-date-popup .ant-picker-time-panel .ant-picker-header {
+    display: none;
+  }
+
+  .schedule-date-popup .ant-picker-time-panel .ant-picker-content {
+    height: 126px;
+  }
+}
+
+.duration-tile .ant-input-number {
+  width: 100%;
+}
+
+.duration-tile .ant-input-number .ant-input-number-action {
+  border-inline-start: 0;
+}
+
+.duration-tile .ant-input-number-input {
+  padding-inline: 4px;
+  color: #1677ff;
+  font-size: clamp(18px, 4vw, 26px);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.muted {
+  color: #595959;
+  font-size: 13px;
+}
+
+.pairing-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pairing-form .ant-form-item {
+  flex: 1 1 160px;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .home-grid,
+  .control-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
