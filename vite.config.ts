@@ -3,4 +3,9 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': process.env.REMOTE_API_TARGET ?? 'http://127.0.0.1:8080',
+    },
+  },
 })
