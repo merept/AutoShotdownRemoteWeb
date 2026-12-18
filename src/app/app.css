@@ -115,6 +115,22 @@ body {
   font-size: 12px;
 }
 
+.device-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.device-id-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
 .device-selector .ant-select,
 .schedule-date-picker {
   width: 100%;

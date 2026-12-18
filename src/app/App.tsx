@@ -36,10 +36,21 @@ function RemoteApp() {
   const [loginEmail, setLoginEmail] = useState<string>()
   const returnTo = useRef('#/')
   const [accountAttempt, setAccountAttempt] = useState(0)
-  const { devices, device, setSelected, ready, connected } = useDevices()
+  const { devices, device, setSelected, ready, connected } = useDevices(profile?.id)
   const page = !device && isControlPage(requested) ? 'home' : requested
   const viewingAccount = requested === 'account'
   useTaskMessages(devices, isControlPage(page) ? device?.id : undefined)
+
+  useEffect(() => {
+    const ended = () => {
+      setProfile(null)
+      setAccountState('ready')
+      returnTo.current = '#/'
+      navigate('#/login', true)
+    }
+    window.addEventListener('account-session-ended', ended)
+    return () => window.removeEventListener('account-session-ended', ended)
+  }, [])
 
   function navigate(hash: string, replace = false) {
     if (replace) {
@@ -157,7 +168,7 @@ function RemoteApp() {
             </Card>
         )}
         {page === 'home' && (
-          <HomePage devices={devices} ready={ready} connected={connected} />
+          <HomePage devices={devices} ready={ready} connected={connected} signedIn={!!profile} onLogin={loginEntry} />
         )}
         {isControlPage(page) && device && (
           <DeviceControl key={`${device.id}:${page}`} devices={devices} device={device} connected={connected} mode={page}

@@ -1,17 +1,26 @@
 import { Badge, Tag, Typography } from 'antd'
+import type { ReactNode } from 'react'
 import { powerChoice } from './powerAction'
 import type { Device } from './types'
 
-export default function DeviceStatus({ device, connected, identify }: { device: Device; connected: boolean; identify?: boolean }) {
+export default function DeviceStatus({ device, connected, identify, identityAction }: {
+  device: Device
+  connected: boolean
+  identify?: boolean
+  identityAction?: ReactNode
+}) {
   const snapshot = device.snapshot
   const task = snapshot?.task.task
 
   return (
     <div className="device-status">
       <div className="device-status-heading">
-        <span>
+        <span className="device-identity">
           <Typography.Text strong>{device.name}</Typography.Text>
-          {identify && <Typography.Text type="secondary" className="device-id"> · {device.id.slice(0, 8)}</Typography.Text>}
+          {identify && <span className="device-id-actions">
+            <Typography.Text type="secondary" className="device-id">· {device.id.slice(0, 8)}</Typography.Text>
+            {identityAction}
+          </span>}
         </span>
         <Badge status={connected && device.online ? 'success' : 'default'}
           text={connected ? device.online ? '在线' : '离线' : '状态未知'} />
