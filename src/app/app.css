@@ -276,3 +276,66 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.account-entry {
+  flex: none;
+  max-width: 150px;
+}
+
+.account-entry-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.credentials-card,
+.account-profile {
+  width: min(100%, 440px);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.account-profile {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 640px);
+}
+
+.credentials-footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.verification-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.verification-row > button {
+  margin-top: 30px;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .account-entry-name {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .verification-row {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+
+  .verification-row > button {
+    margin-top: 0;
+  }
+}

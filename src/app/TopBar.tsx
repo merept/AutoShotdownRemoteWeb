@@ -1,10 +1,11 @@
 import { CalendarOutlined, ClockCircleFilled, ClockCircleOutlined, PoweroffOutlined } from '@ant-design/icons'
 import { Menu } from 'antd'
+import type { ReactNode } from 'react'
 import { controlPages, modes, type Page } from './navigation'
 
 const icons = { immediate: PoweroffOutlined, countdown: ClockCircleOutlined, datetime: CalendarOutlined }
 
-export default function TopBar({ page, enabled }: { page: Page; enabled: boolean }) {
+export default function TopBar({ page, enabled, account }: { page: Page; enabled: boolean; account: ReactNode }) {
   return (
     <header className="web-header">
       <div className="web-header-content">
@@ -28,6 +29,7 @@ export default function TopBar({ page, enabled }: { page: Page; enabled: boolean
             }
           })} />
         </nav>
+        {account}
       </div>
     </header>
   )
