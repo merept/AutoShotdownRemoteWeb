@@ -2,23 +2,15 @@ import { useEffect, useState } from 'react'
 import type { Device } from '../features/device-control/types'
 import { api } from '../shared/api'
 
-export function useDevices(accountId?: string) {
+export function useDevices() {
   const [devices, setDevices] = useState<Device[]>([])
   const [selected, setSelected] = useState<string>()
   const [ready, setReady] = useState(false)
   const [connected, setConnected] = useState(false)
-  const [loadedFor, setLoadedFor] = useState<string>()
-  const visible = accountId && loadedFor === accountId ? devices : []
-  const device = visible.find(item => item.id === selected) ?? visible[0]
+  const [connectionVersion, setConnectionVersion] = useState(0)
+  const device = devices.find(item => item.id === selected) ?? devices[0]
 
   useEffect(() => {
-    if (!accountId) {
-      setLoadedFor(undefined)
-      setDevices([])
-      setReady(false)
-      setConnected(false)
-      return
-    }
     let active = true
     let events: EventSource | undefined
     let retry: ReturnType<typeof setTimeout> | undefined
@@ -28,7 +20,6 @@ export function useDevices(accountId?: string) {
         const initial = await api<Device[]>('/devices')
         if (!active) return
         setDevices(initial)
-        setLoadedFor(accountId)
         setReady(true)
         events = new EventSource('/api/events')
         events.addEventListener('devices', event => {
@@ -40,9 +31,6 @@ export function useDevices(accountId?: string) {
         events.onerror = () => {
           if (active) setConnected(false)
         }
-        events.addEventListener('session-ended', () => {
-          if (active) window.dispatchEvent(new Event('account-session-ended'))
-        })
       } catch {
         if (active) retry = setTimeout(() => void connect(), 2500)
       }
@@ -54,8 +42,12 @@ export function useDevices(accountId?: string) {
       events?.close()
       clearTimeout(retry)
     }
-  }, [accountId])
+  }, [connectionVersion])
 
-  return { devices: visible, device, setSelected, ready: loadedFor === accountId && ready,
-    connected: loadedFor === accountId && connected }
+  function reconnect() {
+    setConnected(false)
+    setConnectionVersion(version => version + 1)
+  }
+
+  return { devices, device, setSelected, ready, connected, reconnect }
 }

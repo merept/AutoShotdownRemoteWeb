@@ -1,3 +1,4 @@
+import { CloseOutlined } from '@ant-design/icons'
 import { App, Button, Card, Empty, Popconfirm, Skeleton } from 'antd'
 import DeviceStatus from '../features/device-control/DeviceStatus'
 import type { Device } from '../features/device-control/types'
@@ -8,17 +9,17 @@ type Props = {
   devices: Device[]
   ready: boolean
   connected: boolean
-  signedIn: boolean
-  onLogin: () => void
+  reconnect: () => void
 }
 
-export default function HomePage({ devices, ready, connected, signedIn, onLogin }: Props) {
+export default function HomePage({ devices, ready, connected, reconnect }: Props) {
   const { message } = App.useApp()
 
-  async function unbind(id: string) {
+  async function removeDevice(id: string) {
     try {
-      await api('/devices/' + encodeURIComponent(id) + '/binding', undefined, 'DELETE')
-      void message.success('设备已解绑。')
+      await api('/devices/' + encodeURIComponent(id) + '/revoke', {})
+      reconnect()
+      void message.success('设备已删除。')
     } catch (error) {
       void message.error(error instanceof Error ? error.message : String(error))
     }
@@ -27,8 +28,7 @@ export default function HomePage({ devices, ready, connected, signedIn, onLogin 
   return (
     <div className="home-grid">
       <Card title="设备配对">
-        {signedIn ? (ready ? <PairingForm /> : <Skeleton active paragraph={{ rows: 1 }} />)
-          : <Button type="primary" onClick={onLogin}>登录后绑定设备</Button>}
+        {ready ? <PairingForm deviceCount={devices.length} reconnect={reconnect} /> : <Skeleton active paragraph={{ rows: 1 }} />}
       </Card>
       <Card title="设备状态">
         {devices.length ? (
@@ -36,9 +36,16 @@ export default function HomePage({ devices, ready, connected, signedIn, onLogin 
             {devices.map(device => (
               <li key={device.id}>
                 <DeviceStatus device={device} connected={connected} identify identityAction={
-                  <Popconfirm title="解绑这台电脑？" description="已经接收的任务会继续在电脑上执行。"
-                    okText="解绑" cancelText="取消" onConfirm={() => unbind(device.id)}>
-                    <Button size="small" danger type="text" aria-label={`解绑 ${device.name}`}>解绑</Button>
+                  <Popconfirm title="删除这台设备？" description="已接收的任务仍会在本机继续执行。"
+                    okText="删除" cancelText="取消" onConfirm={() => removeDevice(device.id)}>
+                    <Button
+                      size="small"
+                      type="text"
+                      danger
+                      style={{ width: 20, minWidth: 20, height: 20, padding: 0 }}
+                      aria-label={`删除 ${device.name}`}
+                      icon={<CloseOutlined style={{ fontSize: 10 }} />}
+                    />
                   </Popconfirm>
                 } />
               </li>
