@@ -1,5 +1,5 @@
 :root {
-  --web-header-height: 47px;
+  --web-header-height: 56px;
   background: #f3f6fa;
   color: #262626;
   font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -36,11 +36,21 @@ body {
   flex: none;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 56px;
   color: #262626;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
+}
+
+.web-brand:hover,
+.web-brand:active,
+.web-brand:focus,
+.web-brand:focus-visible {
+  color: #262626;
+  text-decoration: none;
+  background: none;
+  outline: none;
 }
 
 .web-brand-icon {
@@ -56,6 +66,12 @@ body {
 .web-nav .ant-menu-horizontal {
   justify-content: flex-start;
   border-bottom: 0;
+  line-height: 56px;
+}
+
+.web-nav .ant-menu-horizontal .ant-menu-item {
+  height: 56px;
+  line-height: 56px;
 }
 
 .web-main {
@@ -299,5 +315,18 @@ body {
   .home-grid,
   .control-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Prevent iOS/touch auto-zoom when focusing form controls (browsers zoom in when font-size < 16px). */
+@media (hover: none) and (pointer: coarse) {
+  .pairing-form input,
+  .device-selector input {
+    font-size: 16px !important;
+  }
+
+  .pairing-form .ant-btn {
+    height: auto;
+    font-size: 16px;
   }
 }
