@@ -1,6 +1,6 @@
 import { App as AntApp, ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import HomePage from '../pages/HomePage'
 import DeviceControl from '../features/device-control/DeviceControl'
 import { useTaskMessages } from '../features/device-control/useTaskMessages'
@@ -9,7 +9,7 @@ import { controlPages, currentPage, modes, type Page } from './navigation'
 import { useDevices } from './useDevices'
 import './app.css'
 
-export default function App() {
+export default function App({ initialPin }: { initialPin?: string }) {
   return (
     <ConfigProvider locale={zhCN} theme={{ token: {
       colorPrimary: '#1677ff',
@@ -17,15 +17,16 @@ export default function App() {
       fontFamily: '"Segoe UI", "Microsoft YaHei", sans-serif',
     } }}>
       <AntApp message={{ top: 'calc(var(--web-header-height) + 12px)', maxCount: 3 }}>
-        <RemoteApp />
+        <RemoteApp initialPin={initialPin} />
       </AntApp>
     </ConfigProvider>
   )
 }
 
-function RemoteApp() {
+function RemoteApp({ initialPin }: { initialPin?: string }) {
   const { message } = AntApp.useApp()
   const [requested, setRequested] = useState(currentPage)
+  const pendingPin = useRef(initialPin)
   const { devices, device, setSelected, ready, connected, reconnect } = useDevices()
   const page = device ? requested : 'home'
   useTaskMessages(devices, page === 'home' ? undefined : device?.id)
@@ -70,12 +71,18 @@ function RemoteApp() {
     }
   }
 
+  function consumeLinkPin() {
+    const pin = pendingPin.current
+    pendingPin.current = undefined
+    return pin
+  }
+
   return (
     <>
       <TopBar page={page} enabled={!!device} onNavigate={navigate} />
       <main className="web-main">
         {page === 'home' || !device ? (
-          <HomePage devices={devices} ready={ready} connected={connected} reconnect={reconnect} />
+          <HomePage devices={devices} ready={ready} connected={connected} reconnect={reconnect} consumeLinkPin={consumeLinkPin} />
         ) : (
           <DeviceControl key={`${device.id}:${page}`} devices={devices} device={device} connected={connected} mode={page}
             onDeviceSelect={setSelected} />

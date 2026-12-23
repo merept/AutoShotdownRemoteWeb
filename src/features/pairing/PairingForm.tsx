@@ -1,9 +1,15 @@
 import { App, Button, Form, Input } from 'antd'
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { api } from '../../shared/api'
 import type { Device } from '../device-control/types'
 
-export default function PairingForm({ deviceCount, reconnect }: { deviceCount: number; reconnect: () => void }) {
+const validPin = /^\d{8}$/
+
+export default function PairingForm({ deviceCount, reconnect, consumeLinkPin }: {
+  deviceCount: number
+  reconnect: () => void
+  consumeLinkPin: () => string | undefined
+}) {
   const { message } = App.useApp()
   const [busy, setBusy] = useState(false)
   const [waitingFor, setWaitingFor] = useState<number | null>(null)
@@ -37,11 +43,25 @@ export default function PairingForm({ deviceCount, reconnect }: { deviceCount: n
     }
   }
 
+  const pairFromLink = useEffectEvent(() => {
+    const pin = consumeLinkPin()
+    if (pin === undefined) return
+    if (!validPin.test(pin)) {
+      void message.error({ key: 'pairing', content: '配对链接无效，请输入桌面端当前的 8 位 PIN。' })
+      return
+    }
+    void pair({ pin })
+  })
+
+  useEffect(() => {
+    pairFromLink()
+  }, [])
+
   return (
     <section aria-label="配对设备">
       <Form className="pairing-form" layout="inline" onFinish={pair}
         onFinishFailed={() => void message.error({ key: 'pairing', content: '请输入 8 位 PIN。' })}>
-        <Form.Item name="pin" help={false} rules={[{ required: true, pattern: /^\d{8}$/ }]}>
+        <Form.Item name="pin" help={false} rules={[{ required: true, pattern: validPin }]}>
           <Input aria-label="配对 PIN" placeholder="桌面端配对 PIN" inputMode="numeric" maxLength={8} />
         </Form.Item>
         <Button htmlType="submit" type="primary" loading={busy} disabled={waitingFor !== null}>配对设备</Button>

@@ -131,6 +131,23 @@ body {
   white-space: nowrap;
 }
 
+.device-name-button {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.device-name-button:hover {
+  color: #1677ff;
+}
+
 .device-status-heading .ant-badge {
   flex-shrink: 0;
 }

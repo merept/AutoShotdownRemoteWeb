@@ -2,6 +2,7 @@ import { Badge, Tag, Typography } from 'antd'
 import type { ReactNode } from 'react'
 import { powerChoice } from './powerAction'
 import type { Device } from './types'
+import DeviceAlias from './DeviceAlias'
 
 export default function DeviceStatus({ device, connected, identify, identityAction }: {
   device: Device
@@ -16,7 +17,7 @@ export default function DeviceStatus({ device, connected, identify, identityActi
     <div className="device-status">
       <div className="device-status-heading">
         <span className="device-identity">
-          <Typography.Text strong>{device.name}</Typography.Text>
+          {identify ? <DeviceAlias device={device} /> : <Typography.Text strong>{device.name}</Typography.Text>}
           {identify && <span className="device-id-actions">
             <Typography.Text type="secondary" className="device-id">· {device.id.slice(0, 8)}</Typography.Text>
             {identityAction}

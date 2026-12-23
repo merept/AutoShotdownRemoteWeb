@@ -10,9 +10,10 @@ type Props = {
   ready: boolean
   connected: boolean
   reconnect: () => void
+  consumeLinkPin: () => string | undefined
 }
 
-export default function HomePage({ devices, ready, connected, reconnect }: Props) {
+export default function HomePage({ devices, ready, connected, reconnect, consumeLinkPin }: Props) {
   const { message } = App.useApp()
 
   async function removeDevice(id: string) {
@@ -28,7 +29,8 @@ export default function HomePage({ devices, ready, connected, reconnect }: Props
   return (
     <div className="home-grid">
       <Card title="设备配对">
-        {ready ? <PairingForm deviceCount={devices.length} reconnect={reconnect} /> : <Skeleton active paragraph={{ rows: 1 }} />}
+        {ready ? <PairingForm deviceCount={devices.length} reconnect={reconnect} consumeLinkPin={consumeLinkPin} />
+          : <Skeleton active paragraph={{ rows: 1 }} />}
       </Card>
       <Card title="设备状态">
         {devices.length ? (
