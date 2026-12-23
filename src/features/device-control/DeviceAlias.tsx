@@ -26,7 +26,7 @@ export default function DeviceAlias({ device }: { device: Device }) {
     <Popover title="修改设备别名" trigger="click" open={open} onOpenChange={next => {
       if (next) setDraft(device.name)
       setOpen(next)
-    }} content={
+    }} placement="topLeft" classNames={{ root: 'device-alias-popover' }} content={
       <form onSubmit={event => {
         event.preventDefault()
         void save()

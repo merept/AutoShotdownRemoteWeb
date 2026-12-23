@@ -148,6 +148,10 @@ body {
   color: #1677ff;
 }
 
+.device-alias-popover {
+  max-width: calc(100vw - 24px);
+}
+
 .device-status-heading .ant-badge {
   flex-shrink: 0;
 }
@@ -338,7 +342,8 @@ body {
 /* Prevent iOS/touch auto-zoom when focusing form controls (browsers zoom in when font-size < 16px). */
 @media (hover: none) and (pointer: coarse) {
   .pairing-form input,
-  .device-selector input {
+  .device-selector input,
+  .ant-popover input {
     font-size: 16px !important;
   }
 
